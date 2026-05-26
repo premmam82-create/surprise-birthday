@@ -1,0 +1,710 @@
+/* Menghubungkan font Coolvetica dari folder assets/font */
+@font-face {
+    font-family: "Coolvetica";
+    src: url("assets/fonts/Coolvetica_Rg.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Reset dasar agar tidak ada margin dan padding bawaan browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Membuat scroll antar section terasa halus */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Styling utama body website */
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Wrapper utama halaman */
+.page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Hero section dibuat memenuhi satu layar penuh */
+.hero-section {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ec0033;
+}
+
+/* Area utama hero */
+.hero-card {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #fab4c3;
+    overflow: hidden;
+}
+
+/* Layer khusus untuk menampung foto kecil yang dibuat JavaScript */
+.photo-trail {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Styling setiap foto kecil yang muncul mengikuti cursor */
+.trail-photo {
+    position: absolute;
+
+    width: 120px;
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    background-color: transparent;
+    border-radius: 18px;
+
+    opacity: 0;
+
+    box-shadow: none;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
+
+    transform: translate(-50%, -50%) scale(0.85);
+
+    animation: photoTrailFade 1.6s ease forwards;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Animasi foto kecil saat muncul, diam sebentar, lalu menghilang */
+@keyframes photoTrailFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.72);
+    }
+
+    18% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    68% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.92);
+    }
+}
+
+/* Konten utama berada di atas layer foto */
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 24px;
+}
+
+/* Pembungkus nama agar area nama bisa dideteksi oleh JavaScript */
+.name-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Style nama utama */
+.birthday-name {
+    font-family: "Coolvetica", "Inter", sans-serif;
+    font-size: clamp(3rem, 7vw, 6.2rem);
+    font-weight: normal;
+    letter-spacing: 0.03em;
+    line-height: 1;
+
+    color: #ec0033;
+
+    user-select: none;
+
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+}
+
+/* Teks asli */
+.birthday-name-base {
+    position: relative;
+    z-index: 2;
+
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+}
+
+/* Tombol buka pesan */
+.open-button {
+    margin-top: 42px;
+    padding: 14px 32px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.28);
+    color: #111111;
+
+    font-family: sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: lowercase;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.14);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Efek hover pada tombol */
+.open-button:hover {
+    background: rgba(255, 255, 255, 0.42);
+    color: #ec0033;
+    transform: translateY(-2px);
+
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18);
+}
+
+.open-button:focus,
+.open-button:active {
+    border: none;
+    outline: none;
+}
+
+/* Section pesan setelah hero */
+.message-section {
+    min-height: 100vh;
+    padding: 90px 7vw;
+
+    background-color: #fab4c3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Supaya balon bisa diposisikan di dalam section */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Layer khusus untuk animasi balon */
+.balloon-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Setiap balon yang dibuat oleh JavaScript */
+.balloon {
+    position: absolute;
+    bottom: var(--start-bottom, -180px);
+
+    width: 90px;
+    height: auto;
+
+    opacity: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    will-change: transform, opacity;
+    animation: balloonRise var(--duration, 3s) ease-in forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Animasi balon naik ke atas dengan sedikit goyangan */
+@keyframes balloonRise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.95);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    25% {
+        transform: translate3d(calc(var(--drift, 30px) * 0.35), -22vh, 0) rotate(calc(var(--rotate, 6deg) * 0.35)) scale(1);
+    }
+
+    50% {
+        transform: translate3d(calc(var(--drift, 30px) * -0.25), -48vh, 0) rotate(calc(var(--rotate, 6deg) * -0.2)) scale(1.02);
+    }
+
+    75% {
+        transform: translate3d(calc(var(--drift, 30px) * 0.55), -76vh, 0) rotate(calc(var(--rotate, 6deg) * 0.5)) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 30px), -125vh, 0) rotate(var(--rotate, 6deg)) scale(1.04);
+    }
+}
+
+/* Layout utama section pesan: foto kiri, teks kanan */
+.message-layout {
+    width: min(1100px, 100%);
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 64px;
+}
+
+/* Wrapper foto utama */
+.message-photo-wrapper {
+    --photo-x: 50%;
+    --photo-y: 50%;
+
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    --lift: 0px;
+    --scale: 1;
+
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+    border-radius: 28px;
+
+    background-color: #f3f3f3;
+
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.16),
+        0 8px 24px rgba(0, 0, 0, 0.08);
+
+    transform:
+        perspective(900px)
+        translateZ(var(--lift))
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y))
+        scale(var(--scale));
+
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    transition:
+        box-shadow 0.35s ease;
+}
+
+.message-photo-wrapper.is-lighting {
+    box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.20),
+        0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+/* Style umum untuk foto */
+.message-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transform: scale(1.035);
+    will-change: transform;
+}
+
+/* Foto normal */
+.photo-normal {
+    z-index: 1;
+
+    filter: brightness(0.65) contrast(1.1);
+}
+
+/* Foto duplikat yang dibuat lebih terang */
+.photo-bright {
+    z-index: 2;
+
+    opacity: 0;
+
+    filter: brightness(1.15) contrast(1.02) saturate(1.01);
+
+    pointer-events: none;
+
+    mask-image: radial-gradient(
+        circle 230px at var(--photo-x) var(--photo-y),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 28%,
+        rgba(0, 0, 0, 0.45) 52%,
+        rgba(0, 0, 0, 0.16) 72%,
+        transparent 92%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        circle 230px at var(--photo-x) var(--photo-y),
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 28%,
+        rgba(0, 0, 0, 0.45) 52%,
+        rgba(0, 0, 0, 0.16) 72%,
+        transparent 92%
+    );
+
+    transition: opacity 0.45s ease;
+}
+
+/* Saat kursor berada di foto, efek terang aktif */
+.message-photo-wrapper.is-lighting .photo-bright {
+    opacity: 1;
+}
+
+/* Card teks ucapan */
+.message-card {
+    width: 100%;
+
+    text-align: left;
+
+    color: #ec0033;
+}
+
+/* Judul pesan */
+.message-card h2 {
+    margin-bottom: 26px;
+
+    font-family: "Coolvetica", sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    font-weight: normal;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+}
+
+/* Paragraf pesan */
+.message-card p {
+    margin-bottom: 18px;
+
+    font-family: "Coolvetica", sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    font-weight: normal;
+    line-height: 1.85;
+    color: #3f0310;
+}
+
+/* Animasi awal untuk teks: turun sedikit dan transparan */
+.rise-text {
+    opacity: 0;
+    translate: 0 36px;
+    filter: blur(4px);
+
+    transition:
+        opacity 0.8s ease,
+        translate 0.8s ease,
+        filter 0.8s ease;
+}
+
+/* Saat class is-visible ditambahkan oleh JavaScript, teks naik dan terlihat */
+.rise-text.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+}
+
+/* Delay agar teks muncul bergantian */
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.25s;
+}
+
+.delay-3 {
+    transition-delay: 0.4s;
+}
+
+.delay-4 {
+    transition-delay: 0.55s;
+}
+
+/* Responsive untuk tablet dan HP */
+@media (max-width: 768px) {
+    .message-section {
+        padding: 72px 24px;
+    }
+
+    .message-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .message-photo-wrapper {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .message-card {
+        text-align: left;
+    }
+
+    .birthday-name {
+        font-size: clamp(2.8rem, 13vw, 4.4rem);
+    }
+
+    .open-button {
+        margin-top: 34px;
+        padding: 13px 24px;
+        font-size: 0.95rem;
+    }
+
+    .trail-photo {
+        width: 95px;
+    }
+}
+
+/* Mengurangi animasi untuk user yang tidak suka motion */
+@media (prefers-reduced-motion: reduce) {
+    .rise-text {
+        opacity: 1;
+        translate: 0 0;
+        filter: none;
+        transition: none;
+    }
+}
+
+/* Section galeri setelah message section */
+.gallery-section {
+    min-height: 100vh;
+    padding: 90px 0;
+
+    background-color: #fab4c3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+/* Judul galeri */
+.gallery-header {
+    width: min(1100px, 100%);
+    margin: 0 auto 42px;
+    padding: 0 7vw;
+}
+
+/* Teks judul galeri */
+.gallery-header h2 {
+    font-family: "Coolvetica", sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    font-weight: normal;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+
+    color: #ec0033;
+}
+
+/* Wrapper utama carousel */
+.gallery-carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Area tampilan carousel */
+.gallery-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 24px 0 44px;
+}
+
+/* Track foto yang digeser pakai JavaScript */
+.gallery-carousel {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    will-change: transform;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+    cursor: grab;
+}
+
+/* Saat carousel sedang digeser */
+.gallery-carousel.is-dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+/* Item setiap foto */
+.gallery-item {
+    flex: 0 0 clamp(230px, 28vw, 360px);
+    aspect-ratio: 4 / 5;
+
+    border-radius: 30px;
+    overflow: hidden;
+
+    background-color: #ffffff;
+
+    transform: scale(0.86);
+    filter: brightness(0.45) blur(3px);
+    opacity: 0.55;
+
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease,
+        opacity 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Foto di dalam item */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Foto yang sedang aktif/tengah */
+.gallery-item.is-active {
+    transform: scale(1);
+    filter: brightness(1) blur(0);
+    opacity: 1;
+
+    box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.18),
+        0 10px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* Foto dekat tengah */
+.gallery-item.is-near {
+    transform: scale(0.92);
+    filter: brightness(0.72) blur(1.4px);
+    opacity: 0.78;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+
+    width: 54px;
+    height: 54px;
+
+    border: none;
+    outline: none;
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.34);
+    color: #ec0033;
+
+    font-size: 2.4rem;
+    line-height: 1;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    padding-bottom: 5px;
+
+    transform: translateY(-50%);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Hover tombol panah */
+.gallery-arrow:hover {
+    background: rgba(255, 255, 255, 0.54);
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
+}
+
+/* Posisi panah kiri */
+.gallery-arrow-left {
+    left: 24px;
+}
+
+/* Posisi panah kanan */
+.gallery-arrow-right {
+    right: 24px;
+}
+
+/* Responsive galeri untuk HP */
+@media (max-width: 768px) {
+    .gallery-section {
+        padding: 72px 0;
+    }
+
+    .gallery-header {
+        margin-bottom: 28px;
+        padding: 0 24px;
+    }
+
+    .gallery-viewport {
+        padding: 18px 0 36px;
+    }
+
+    .gallery-carousel {
+        gap: 18px;
+    }
+
+    .gallery-item {
+        flex-basis: clamp(210px, 68vw, 300px);
+        border-radius: 24px;
+    }
+
+    .gallery-arrow {
+        width: 46px;
+        height: 46px;
+        font-size: 2rem;
+    }
+
+    .gallery-arrow-left {
+        left: 14px;
+    }
+
+    .gallery-arrow-right {
+        right: 14px;
+    }
+}

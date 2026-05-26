@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur karakter agar teks terbaca dengan benar -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan responsive di laptop dan HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul website di tab browser -->
+    <title>Birthday Surprise</title>
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Menggunakan font Inter dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan file JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Wrapper utama seluruh website -->
+    <main class="page-wrapper">
+
+        <!-- Hero section sebagai halaman pembuka -->
+        <section class="hero-section" id="hero">
+
+            <!-- Area putih utama -->
+            <div class="hero-card" id="heroCard">
+
+                <!-- Layer tempat foto-foto kecil akan muncul -->
+                <div class="photo-trail" id="photoTrail"></div>
+
+                <!-- Konten utama yang berada di atas foto -->
+                <div class="hero-content">
+
+                    <!-- Nama orang yang ulang tahun -->
+                    <!-- Wrapper khusus untuk efek fisheye pada nama -->
+                    <div class="name-wrapper rise-text delay-1" id="nameWrapper">
+
+                        <h1 class="birthday-name">halo limli</h1>
+
+                    </div>
+
+                    <!-- Tombol menuju pesan -->
+                    <button class="open-button" id="openMessageBtn">jgn pencet</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Section pesan ulang tahun -->
+        <section class="message-section" id="message">
+
+            <!-- Layer khusus untuk animasi balon -->
+            <div class="balloon-layer" id="balloonLayer"></div>
+
+            <!-- Layout 2 kolom: foto kiri, teks kanan -->
+            <div class="message-layout">
+
+                <!-- Area foto utama di sebelah kiri -->
+                <div class="message-photo-wrapper rise-text delay-1" id="birthdayPhotoWrapper">
+
+                    <!-- Foto normal -->
+                    <img src="assets/images/foto_lili.jpg" alt="Foto ulang tahun" class="message-photo photo-normal">
+
+                    <!-- Foto duplikat untuk efek terang di sekitar kursor -->
+                    <img src="assets/images/foto_lili.jpg" alt="" class="message-photo photo-bright" aria-hidden="true">
+                </div>
+
+                <!-- Area teks ucapan di sebelah kanan -->
+                <div class="message-card">
+
+                    <!-- Judul ucapan -->
+                    <h2 class="rise-text delay-1">aokwokakwkowko</h2>
+
+                    <!-- Paragraf ucapan -->
+                    <p class="rise-text delay-2">jd org jgn enpidi lah bro</p>
+
+                    <p class="rise-text delay-3">kocaklu.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section galeri foto -->
+        <section class="gallery-section" id="gallery">
+
+            <!-- Judul galeri -->
+            <div class="gallery-header rise-text delay-1">
+                <h2>judul foto</h2>
+            </div>
+
+            <!-- Wrapper carousel foto -->
+            <div class="gallery-carousel-wrapper rise-text delay-2">
+
+                <!-- Tombol geser kiri -->
+                <button class="gallery-arrow gallery-arrow-left" id="galleryPrev" type="button">
+                    ‹
+                </button>
+
+                <!-- Area tampilan carousel -->
+                <div class="gallery-viewport" id="galleryViewport">
+
+                    <!-- Track foto -->
+                    <div class="gallery-carousel" id="galleryCarousel">
+
+                        <div class="gallery-item">
+                            <img src="assets/images/foto_lili.jpg" alt="Foto 6">
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="assets/images/foto_lili.jpg" alt="Foto 7">
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="assets/images/foto_lili.jpg" alt="Foto 8">
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="assets/images/foto_lili.jpg" alt="Foto 9">
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="assets/images/foto_lili.jpg" alt="Foto 10">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Tombol geser kanan -->
+                <button class="gallery-arrow gallery-arrow-right" id="galleryNext" type="button">
+                    ›
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
